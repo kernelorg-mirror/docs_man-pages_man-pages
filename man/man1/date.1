@@ -17,8 +17,9 @@ date \- print or set the system date and time
 .YS
 .SH DESCRIPTION
 Display date and time in the given FORMAT.
-With \fB\-s\fR, or with MMDDhhmm[[CC]YY][.ss], set the date and time first.
 .P
+With \fB\-s\fR, or with MMDDhhmm[[CC]YY][.ss], set the date and time first.
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#date\-d
@@ -93,8 +94,11 @@ output version information and exit
 .P
 All options that specify the date to display are mutually exclusive.
 I.e.: \fB\-\-date\fR, \fB\-\-file\fR, \fB\-\-reference\fR, \fB\-\-resolution\fR.
-.P
-FORMAT controls the output.  Interpreted sequences are:
+.SS Option arguments
+.TP
+.I FORMAT
+Controls the output.  Interpreted sequences are:
+.RS
 .TP
 %%
 a literal %
@@ -259,6 +263,17 @@ After any flags comes an optional field width, as a decimal number;
 then an optional modifier, which is either
 E to use the locale's alternate representations if available, or
 O to use the locale's alternate numeric symbols if available.
+.RE
+.TP
+.I STRING
+.\" NOTE: keep this paragraph in sync with the one in touch.x
+The --date=STRING is a mostly free format human readable date string
+such as "Sun, 29 Feb 2004 16:21:42 -0800" or "2004-02-29 16:21:42" or
+even "next Thursday".  A date string may contain items indicating
+calendar date, time of day, time zone, day of week, relative time,
+relative date, and numbers.  An empty string indicates the beginning
+of the day.  The date string format is more complex than is easily
+documented here but is fully described in the info documentation.
 .SH EXAMPLES
 Convert seconds since the Epoch (1970\-01\-01 UTC) to a date
 .IP
@@ -271,15 +286,6 @@ Show the time on the west coast of the US (use \fBtzselect\fP(1) to find TZ)
 Show the local time for 9AM next Friday on the west coast of the US
 .IP
 \*[mono]$ date --date='TZ="America/Los_Angeles" 09:00 next Fri'\*[/mono]
-.SH "DATE STRING"
-.\" NOTE: keep this paragraph in sync with the one in touch.x
-The --date=STRING is a mostly free format human readable date string
-such as "Sun, 29 Feb 2004 16:21:42 -0800" or "2004-02-29 16:21:42" or
-even "next Thursday".  A date string may contain items indicating
-calendar date, time of day, time zone, day of week, relative time,
-relative date, and numbers.  An empty string indicates the beginning
-of the day.  The date string format is more complex than is easily
-documented here but is fully described in the info documentation.
 .SH AUTHOR
 Written by David MacKenzie.
 .SH "REPORTING BUGS"

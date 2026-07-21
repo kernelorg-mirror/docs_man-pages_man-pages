@@ -12,11 +12,11 @@ sort \- sort lines of text files
 .YS
 .SH DESCRIPTION
 Write sorted concatenation of all FILE(s) to standard output.
-.P
+.SH PARAMETERS
 With no FILE, or when FILE is \-, read standard input.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
-Ordering options:
+.SS Ordering options
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#sort\-b
 \fB\-b, \-\-ignore\-leading\-blanks\fP
@@ -85,8 +85,7 @@ numeric \fB\-n\fR, random \fB\-R\fR, version \fB\-V\fR
 \fB\-V, \-\-version\-sort\fP
 .UE
 natural sort of (version) numbers within text
-.P
-Other options:
+.SS Other options
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#sort\-\-batch\-size
 \fB\-\-batch\-size=NMERGE\fP
@@ -181,7 +180,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SS Option arguments
 KEYDEF is F[.C][OPTS][,F[.C][OPTS]] for start and stop position, where F is a
 field number and C a character position in the field; both are origin 1, and
 the stop position defaults to the line's end.  If neither \fB\-t\fR nor \fB\-b\fR is in
@@ -192,8 +191,7 @@ the entire line as the key.  Use \fB\-\-debug\fR to diagnose incorrect key usage
 .P
 SIZE may be followed by the following multiplicative suffixes:
 % 1% of memory, b 1, K 1024 (default), and so on for M, G, T, P, E, Z, Y, R, Q.
-.P
-*** WARNING ***
+.SH ENVIRONMENT
 The locale specified by the environment affects sort order.
 Set LC_ALL=C to get the traditional sort order that uses
 native byte values.

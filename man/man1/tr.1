@@ -9,8 +9,14 @@ tr \- translate or delete characters
 .YS
 .SH DESCRIPTION
 Translate, squeeze, and/or delete characters from standard input,
-writing to standard output.  STRING1 and STRING2 specify arrays of
-characters ARRAY1 and ARRAY2 that control the action.
+writing to standard output.
+.PP
+Translation occurs if \fB\-d\fR is not given and both STRING1 and STRING2 appear.
+\fB\-t\fR is only significant when translating.
+Character classes expand in unspecified order;
+while translating, '[:lower:]' and '[:upper:]' may be used in pairs to
+specify case conversion.  Squeezing occurs after translation or deletion.
+.SH OPTIONS
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#tr\-c
 \fB\-c, \-C, \-\-complement\fP
@@ -43,8 +49,18 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
+.SH PARAMETERS
+STRING1 and STRING2 specify
+arrays of characters ARRAY1 and ARRAY2
+that control the action.
 .P
-ARRAYs are specified as strings of characters.  Most represent themselves.
+ARRAYs are specified as strings of characters.
+Most represent themselves.
+.P
+ARRAY2 is extended to length of ARRAY1
+by repeating its last character as necessary.
+Excess characters of ARRAY2 are ignored.
+.P
 Interpreted sequences are:
 .TP
 \eNNN
@@ -121,13 +137,7 @@ all hexadecimal digits
 .TP
 [=CHAR=]
 all characters which are equivalent to CHAR
-.P
-Translation occurs if \fB\-d\fR is not given and both STRING1 and STRING2 appear.
-\fB\-t\fR is only significant when translating.  ARRAY2 is extended to length of
-ARRAY1 by repeating its last character as necessary.  Excess characters
-of ARRAY2 are ignored.  Character classes expand in unspecified order;
-while translating, '[:lower:]' and '[:upper:]' may be used in pairs to
-specify case conversion.  Squeezing occurs after translation or deletion.
+.SH CAVEATS
 Arguments like '[...]' should be quoted, to avoid potential shell globbing.
 .SH BUGS
 .P

@@ -31,7 +31,7 @@ By default, each destination (name of new link) should not already exist.
 When creating hard links, each TARGET must exist.  Symbolic links
 can hold arbitrary text; if later resolved, a relative link is
 interpreted in relation to its parent directory.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#ln\-\-backup
@@ -115,8 +115,9 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH ENVIRONMENT
 The backup suffix is '~', unless set with \fB\-\-suffix\fR or SIMPLE_BACKUP_SUFFIX.
+.PP
 The version control method may be selected via the \fB\-\-backup\fR option or through
 the VERSION_CONTROL environment variable.  Here are the values:
 .TP
@@ -131,7 +132,7 @@ numbered if numbered backups exist, simple otherwise
 .TP
 simple, never
 always make simple backups
-.P
+.SH CAVEATS
 Using \fB\-s\fR ignores \fB\-L\fR and \fB\-P\fR.  Otherwise, the last option specified controls
 behavior when a TARGET is a symbolic link, defaulting to \fB\-P\fR.
 .SH AUTHOR

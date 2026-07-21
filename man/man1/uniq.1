@@ -10,7 +10,7 @@ uniq \- report or omit repeated lines
 .SH DESCRIPTION
 Filter adjacent matching lines from INPUT (or standard input),
 writing to OUTPUT (or standard output).
-.P
+.SH OPTIONS
 With no options, matching lines are merged to the first occurrence.
 .P
 Mandatory arguments to long options are mandatory for short options too.
@@ -84,7 +84,7 @@ output version information and exit
 .P
 A field is a run of blanks (usually spaces and/or TABs), then non\-blank
 characters.  Fields are skipped before chars.
-.P
+.SH CAVEATS
 \&'uniq' does not detect repeated lines unless they are adjacent.
 You may want to sort the input first, or use 'sort \fB\-u\fR' without 'uniq'.
 .SH AUTHOR

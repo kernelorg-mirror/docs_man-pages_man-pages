@@ -9,8 +9,10 @@ base64 \- base64 encode/decode data and print to standard output
 .SH DESCRIPTION
 Base64 encode or decode FILE, or standard input, to standard output.
 .P
+The data are encoded as described for the base64 alphabet in RFC 4648.
+.SH PARAMETERS
 With no FILE, or when FILE is \-, read standard input.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#base64\-d
@@ -38,8 +40,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
-The data are encoded as described for the base64 alphabet in RFC 4648.
+.SH CAVEATS
 When decoding, the input may contain newlines in addition to the bytes of
 the formal base64 alphabet.  Use \fB\-\-ignore\-garbage\fR to attempt to recover
 from any other non\-alphabet bytes in the encoded stream.

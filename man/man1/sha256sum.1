@@ -10,7 +10,12 @@ sha256sum \- compute and check SHA256 message digest
 Print or check SHA256 (256\-bit) checksums.
 Legacy interface to the cksum utility.
 .P
-With no FILE, or when FILE is \-, read standard input.
+The sums are computed as described in FIPS\-180\-2.
+When checking, the input should be a former output of this program.
+The default mode is to print a line with: checksum, a space,
+a character indicating input mode ('*' for binary, ' ' for text
+or where binary is insignificant), and name for each FILE.
+.SH OPTIONS
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-b
 \fB\-b, \-\-binary\fP
@@ -37,7 +42,8 @@ read in text mode (default)
 .UE
 end each output line with NUL, not newline,
 and disable file name escaping
-.SS "The following five options are useful only when verifying checksums:"
+.SS Options for verifying checksums
+The following five options are useful only when verifying checksums.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-ignore\-missing
 \fB\-\-ignore\-missing\fP
@@ -63,6 +69,7 @@ exit non\-zero for improperly formatted checksum lines
 \fB\-w, \-\-warn\fP
 .UE
 warn about improperly formatted checksum lines
+.SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:cksum#cksum\-\-help
 \fB\-\-help\fP
@@ -73,13 +80,9 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
-The sums are computed as described in FIPS\-180\-2.
-When checking, the input should be a former output of this program.
-The default mode is to print a line with: checksum, a space,
-a character indicating input mode ('*' for binary, ' ' for text
-or where binary is insignificant), and name for each FILE.
-.P
+.SH PARAMETERS
+With no FILE, or when FILE is \-, read standard input.
+.SH VERSIONS
 There is no difference between binary mode and text mode on GNU systems.
 .SH AUTHOR
 Written by Ulrich Drepper, Scott Miller, and David Madore.

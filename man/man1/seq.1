@@ -19,7 +19,7 @@ seq \- print a sequence of numbers
 .YS
 .SH DESCRIPTION
 Print numbers from FIRST to LAST, in steps of INCREMENT.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#seq\-f
@@ -46,7 +46,11 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SS Option arguments
+FORMAT must be suitable for printing one argument of type 'double';
+it defaults to %.PRECf if FIRST, INCREMENT, and LAST are all fixed point
+decimal numbers with maximum precision PREC, and to %g otherwise.
+.SH PARAMETERS
 If FIRST or INCREMENT is omitted, it defaults to 1.  That is, an
 omitted INCREMENT defaults to 1 even when LAST is smaller than FIRST.
 The sequence of numbers ends when the sum of the current number and
@@ -55,9 +59,6 @@ FIRST, INCREMENT, and LAST are interpreted as floating point values.
 INCREMENT is usually positive if FIRST is smaller than LAST, and
 INCREMENT is usually negative if FIRST is greater than LAST.
 INCREMENT must not be 0; none of FIRST, INCREMENT and LAST may be NaN.
-FORMAT must be suitable for printing one argument of type 'double';
-it defaults to %.PRECf if FIRST, INCREMENT, and LAST are all fixed point
-decimal numbers with maximum precision PREC, and to %g otherwise.
 .SH AUTHOR
 Written by Ulrich Drepper.
 .SH "REPORTING BUGS"

@@ -10,8 +10,9 @@ join \- join lines of two files on a common field
 .SH DESCRIPTION
 For each pair of input lines with identical join fields, write a line to
 standard output.  The default join field is the first, delimited by blanks.
-.P
+.SH PARAMETERS
 When FILE1 or FILE2 (not both) is \-, read standard input.
+.SH OPTIONS
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#join\-a
 \fB\-a FILENUM\fP
@@ -91,7 +92,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH CAVEATS
 Unless \fB\-t\fR CHAR is given, leading blanks separate fields and are ignored,
 else fields are separated by CHAR.  Any FIELD is a field number counted
 from 1.  FORMAT is one or more comma or blank separated specifications,

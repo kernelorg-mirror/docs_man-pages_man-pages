@@ -10,8 +10,9 @@ cksum \- compute and verify file checksums
 Print or verify checksums.
 By default use the 32 bit CRC algorithm.
 .P
-With no FILE, or when FILE is \-, read standard input.
-.P
+When checking, the input should be a former output of this program,
+or equivalent standalone program.
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-a
@@ -56,7 +57,8 @@ create a reversed style checksum, without digest type
 .UE
 end each output line with NUL, not newline,
 and disable file name escaping
-.SS "The following five options are useful only when verifying checksums:"
+.SS Options for verifying checksums
+The following options are useful only when verifying checksums.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-ignore\-missing
 \fB\-\-ignore\-missing\fP
@@ -82,6 +84,7 @@ exit non\-zero for improperly formatted checksum lines
 \fB\-w, \-\-warn\fP
 .UE
 warn about improperly formatted checksum lines
+.SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-debug
 \fB\-\-debug\fP
@@ -97,7 +100,9 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.SS "DIGEST determines the digest algorithm and default output format:"
+.SS Option arguments
+.I TYPE
+determines the digest algorithm and default output format:"
 .TP
 sysv
 (equivalent to sum \fB\-s\fR)
@@ -128,9 +133,8 @@ blake2b
 .TP
 sm3
 (only available through cksum)
-.P
-When checking, the input should be a former output of this program,
-or equivalent standalone program.
+.SH PARAMETERS
+With no FILE, or when FILE is \-, read standard input.
 .SH AUTHOR
 Written by Padraig Brady and Q. Frank Xia.
 .SH "REPORTING BUGS"

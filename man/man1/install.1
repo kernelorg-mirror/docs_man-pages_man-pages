@@ -25,14 +25,12 @@ install \- copy files and set attributes
 .YS
 .SH DESCRIPTION
 This install program copies files (often just compiled) into destination
-locations you choose.  If you want to download and install a ready\-to\-use
-package on a GNU/Linux system, you should instead be using a package manager
-like \fByum\fP(1) or \fBapt\-get\fP(1).
+locations you choose.
 .P
 In the first three forms, copy SOURCE to DEST or multiple SOURCE(s) to
 the existing DIRECTORY, while setting permission modes and owner/group.
 In the 4th form, create all components of the given DIRECTORY(ies).
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#install\-\-backup
@@ -152,8 +150,9 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH ENVIRONMENT
 The backup suffix is '~', unless set with \fB\-\-suffix\fR or SIMPLE_BACKUP_SUFFIX.
+.PP
 The version control method may be selected via the \fB\-\-backup\fR option or through
 the VERSION_CONTROL environment variable.  Here are the values:
 .TP
@@ -168,6 +167,10 @@ numbered if numbered backups exist, simple otherwise
 .TP
 simple, never
 always make simple backups
+.SH CAVEATS
+If you want to download and install a ready-to-use
+package on a GNU/Linux system, you should instead be using a package manager
+like \fByum\fP(1) or \fBapt\-get\fP(1).
 .SH AUTHOR
 Written by David MacKenzie.
 .SH "REPORTING BUGS"

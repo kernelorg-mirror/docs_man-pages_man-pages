@@ -9,8 +9,7 @@ sum \- checksum and count the blocks in a file
 .SH DESCRIPTION
 Print or check BSD (16\-bit) checksums.
 Legacy interface to the cksum utility.
-.P
-With no FILE, or when FILE is \-, read standard input.
+.SH OPTIONS
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#sum\-r
 \fB\-r\fP
@@ -21,6 +20,7 @@ use BSD sum algorithm (the default), use 1K blocks
 \fB\-s, \-\-sysv\fP
 .UE
 use System V sum algorithm, use 512 bytes blocks
+.SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:sum#sum\-\-help
 \fB\-\-help\fP
@@ -31,6 +31,8 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
+.SH PARAMETERS
+With no FILE, or when FILE is \-, read standard input.
 .SH AUTHOR
 Written by Kayvan Aghaiepour and David MacKenzie.
 .SH "REPORTING BUGS"

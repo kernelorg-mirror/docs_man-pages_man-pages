@@ -7,9 +7,8 @@ rm \- remove files or directories
 .RI [ FILE \~.\|.\|.\&]
 .YS
 .SH DESCRIPTION
-This manual page
-documents the GNU version of
-.BR rm .
+Remove (unlink) the FILE(s).
+.PP
 .B rm
 removes each specified file.  By default, it does not remove
 directories.
@@ -28,8 +27,6 @@ the \fI\-f\fR or \fI\-\-force\fR option is not given, or the
 prompts the user for whether to remove the file.  If the response is
 not affirmative, the file is skipped.
 .SH OPTIONS
-.P
-Remove (unlink) the FILE(s).
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#rm\-f
 \fB\-f, \-\-force\fP
@@ -97,7 +94,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH CAVEATS
 By default, rm does not remove directories.  Use the \fB\-\-recursive\fR (\fB\-r\fR or \fB\-R\fR)
 option to remove each listed directory, too, along with all of its contents.
 .P
@@ -114,6 +111,10 @@ rm ./\-foo
 If you use rm to remove a file, it might be possible to recover
 some of its contents, given sufficient expertise and/or time.  For greater
 assurance that the contents are unrecoverable, consider using \fBshred\fP(1).
+.SH VERSIONS
+This manual page
+documents the GNU version of
+.BR rm .
 .SH AUTHOR
 Written by Paul Rubin, David MacKenzie, Richard M. Stallman,
 and Jim Meyering.

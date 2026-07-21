@@ -18,9 +18,11 @@ chmod \- change file mode bits
 .IR FILE \~.\|.\|.\&
 .YS
 .SH DESCRIPTION
-This manual page
-documents the GNU version of
-.BR chmod .
+Change the mode of each FILE to MODE.
+With \fB\-\-reference\fR, change the mode of each FILE to that of RFILE.
+.P
+Each MODE is of the form '[ugoa]*([\-+=]([rwxXst]*|[ugo]))+|[\-+=][0\-7]+'.
+.P
 .B chmod
 changes the file mode bits of each given file according to
 .IR mode ,
@@ -85,52 +87,7 @@ ignores symbolic links encountered during recursive directory
 traversals. Options that modify this behavior are described in the
 .B OPTIONS
 section.
-.SH "SETUID AND SETGID BITS"
-.B chmod
-clears the set-group-ID bit of a
-regular file if the file's group ID does not match the user's
-effective group ID or one of the user's supplementary group IDs,
-unless the user has appropriate privileges.  Additional restrictions
-may cause the set-user-ID and set-group-ID bits of
-.I MODE
-or
-.I RFILE
-to be ignored.  This behavior depends on the policy and
-functionality of the underlying
-.B chmod
-system call.  When in
-doubt, check the underlying system behavior.
-.P
-For directories
-.B chmod
-preserves set-user-ID and set-group-ID bits unless you
-explicitly specify otherwise.  You can set or clear the bits with
-symbolic modes like
-.B u+s
-and
-.BR g\-s .
-To clear these bits for directories with a numeric mode requires
-an additional leading zero like
-.BR 00755 ,
-leading minus like
-.BR \-6000 ,
-or leading equals like
-.BR =755 .
-.SH "RESTRICTED DELETION FLAG OR STICKY BIT"
-The restricted deletion flag or sticky bit is a single bit, whose
-interpretation depends on the file type.  For directories, it prevents
-unprivileged users from removing or renaming a file in the directory
-unless they own the file or the directory; this is called the
-.I "restricted deletion flag"
-for the directory, and is commonly found on world-writable directories
-like \fB/tmp\fP.  For regular files on some older systems, the bit
-saves the program's text image on the swap device so it will load more
-quickly when run; this is called the
-.IR "sticky bit" .
 .SH OPTIONS
-.P
-Change the mode of each FILE to MODE.
-With \fB\-\-reference\fR, change the mode of each FILE to that of RFILE.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-c
 \fB\-c, \-\-changes\fP
@@ -178,7 +135,7 @@ RFILE is always dereferenced if a symbolic link.
 \fB\-R, \-\-recursive\fP
 .UE
 change files and directories recursively
-.P
+.SS Hierarchy-traversal options
 The following options modify how a hierarchy is traversed when the \fB\-R\fR
 option is also specified.  If more than one is specified, only the final
 one takes effect. \fB\-H\fR is the default.
@@ -197,6 +154,7 @@ traverse every symbolic link to a directory encountered
 \fB\-P\fP
 .UE
 do not traverse any symbolic links
+.SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:chmod#chmod\-\-help
 \fB\-\-help\fP
@@ -207,8 +165,53 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
+.SH VERSIONS
+This manual page
+documents the GNU version of
+.BR chmod .
+.SH CAVEATS
+.SS Set-uid and set-gid bits
+.B chmod
+clears the set-group-ID bit of a
+regular file if the file's group ID does not match the user's
+effective group ID or one of the user's supplementary group IDs,
+unless the user has appropriate privileges.  Additional restrictions
+may cause the set-user-ID and set-group-ID bits of
+.I MODE
+or
+.I RFILE
+to be ignored.  This behavior depends on the policy and
+functionality of the underlying
+.B chmod
+system call.  When in
+doubt, check the underlying system behavior.
 .P
-Each MODE is of the form '[ugoa]*([\-+=]([rwxXst]*|[ugo]))+|[\-+=][0\-7]+'.
+For directories
+.B chmod
+preserves set-user-ID and set-group-ID bits unless you
+explicitly specify otherwise.  You can set or clear the bits with
+symbolic modes like
+.B u+s
+and
+.BR g\-s .
+To clear these bits for directories with a numeric mode requires
+an additional leading zero like
+.BR 00755 ,
+leading minus like
+.BR \-6000 ,
+or leading equals like
+.BR =755 .
+.SS Restricted deletion flag of sticky bit
+The restricted deletion flag or sticky bit is a single bit, whose
+interpretation depends on the file type.  For directories, it prevents
+unprivileged users from removing or renaming a file in the directory
+unless they own the file or the directory; this is called the
+.I "restricted deletion flag"
+for the directory, and is commonly found on world-writable directories
+like \fB/tmp\fP.  For regular files on some older systems, the bit
+saves the program's text image on the swap device so it will load more
+quickly when run; this is called the
+.IR "sticky bit" .
 .SH AUTHOR
 Written by David MacKenzie and Jim Meyering.
 .SH "REPORTING BUGS"

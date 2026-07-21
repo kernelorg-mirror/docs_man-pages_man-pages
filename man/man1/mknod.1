@@ -11,7 +11,7 @@ mknod \- make block or character special files
 .YS
 .SH DESCRIPTION
 Create the special file NAME of the given TYPE.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#mknod\-m
@@ -39,7 +39,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH PARAMETERS
 Both MAJOR and MINOR must be specified when TYPE is b, c, or u, and they
 must be omitted when TYPE is p.  If MAJOR or MINOR begins with 0x or 0X,
 it is interpreted as hexadecimal; otherwise, if it begins with 0, as octal;
@@ -53,7 +53,7 @@ create a character (unbuffered) special file
 .TP
 p
 create a FIFO
-.P
+.SH CAVEATS
 Your shell may have its own version of mknod, which usually supersedes
 the version described here.  Please refer to your shell's documentation
 for details about the options it supports.

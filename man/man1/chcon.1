@@ -27,7 +27,7 @@ chcon \- change file security context
 .SH DESCRIPTION
 Change the SELinux security context of each FILE to CONTEXT.
 With \fB\-\-reference\fR, change the security context of each FILE to that of RFILE.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chcon\-\-dereference
@@ -85,7 +85,7 @@ operate on files and directories recursively
 \fB\-v, \-\-verbose\fP
 .UE
 output a diagnostic for every file processed
-.P
+.SS Hierarchy-traversal options
 The following options modify how a hierarchy is traversed when the \fB\-R\fR
 option is also specified.  If more than one is specified, only the final
 one takes effect. \fB\-P\fR is the default.
@@ -104,6 +104,7 @@ traverse every symbolic link to a directory encountered
 \fB\-P\fP
 .UE
 do not traverse any symbolic links
+.SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:chcon#chcon\-\-help
 \fB\-\-help\fP

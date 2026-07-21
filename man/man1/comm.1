@@ -10,11 +10,12 @@ comm \- compare two sorted files line by line
 .SH DESCRIPTION
 Compare sorted files FILE1 and FILE2 line by line.
 .P
-When FILE1 or FILE2 (not both) is \-, read standard input.
-.P
 With no options, produce three\-column output.  Column one contains
 lines unique to FILE1, column two contains lines unique to FILE2,
 and column three contains lines common to both files.
+.SH PARAMETERS
+When FILE1 or FILE2 (not both) is \-, read standard input.
+.SH OPTIONS
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#comm\-1
 \fB\-1\fP
@@ -66,7 +67,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SH ENVIRONMENT
 Comparisons honor the rules specified by 'LC_COLLATE'.
 .SH EXAMPLES
 .TP

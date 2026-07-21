@@ -8,9 +8,10 @@ ls \- list directory contents
 .YS
 .SH DESCRIPTION
 List information about the FILEs (the current directory by default).
-Sort entries alphabetically if none of \fB\-cftuvSUX\fR nor \fB\-\-sort\fR is specified.
-.P
+.SH OPTIONS
 Mandatory arguments to long options are mandatory for short options too.
+.P
+Sort entries alphabetically if none of \fB\-cftuvSUX\fR nor \fB\-\-sort\fR is specified.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#ls\-a
 \fB\-a, \-\-all\fP
@@ -335,7 +336,7 @@ display this help and exit
 \fB\-\-version\fP
 .UE
 output version information and exit
-.P
+.SS Option arguments
 The SIZE argument is an integer and optional unit (example: 10K is 10*1024).
 Units are K,M,G,T,P,E,Z,Y,R,Q (powers of 1024) or KB,MB,... (powers of 1000).
 Binary prefixes can be used, too: KiB=K, MiB=M, and so on.
@@ -350,8 +351,7 @@ The WHEN argument defaults to 'always' and can also be 'auto' or 'never'.
 .P
 Using color to distinguish file types is disabled both by default and
 with \fB\-\-color\fR=\fI\,never\/\fR.  With \fB\-\-color\fR=\fI\,auto\/\fR, ls emits color codes only when
-standard output is connected to a terminal.  The LS_COLORS environment
-variable can change the settings.  Use the \fBdircolors\fP(1) command to set it.
+standard output is connected to a terminal.
 .SH EXIT STATUS
 .TP
 0
@@ -362,6 +362,9 @@ if minor problems (e.g., cannot access subdirectory),
 .TP
 2
 if serious trouble (e.g., cannot access command\-line argument).
+.SH ENVIRONMENT
+The LS_COLORS environment
+variable can change the settings.  Use the \fBdircolors\fP(1) command to set it.
 .SH AUTHOR
 Written by Richard M. Stallman and David MacKenzie.
 .SH "REPORTING BUGS"
