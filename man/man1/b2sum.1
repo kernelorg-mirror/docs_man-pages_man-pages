@@ -18,76 +18,87 @@ The default mode is to print a line with: checksum, a space,
 a character indicating input mode ('*' for binary, ' ' for text
 or where binary is insignificant), and name for each FILE.
 .SH Options
-Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-b
-\fB\-b, \-\-binary\fP
+.B \-\-binary
 .UE
+.TQ
+.B \-b
 read in binary mode
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-c
-\fB\-c, \-\-check\fP
+.B \-\-check
 .UE
+.TQ
+.B \-c
 read checksums from the FILEs and check them
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-l
-\fB\-l, \-\-length=\,BITS\fP
+.BI \-\-length= BITS
 .UE
+.TQ
+.BI \-l\~ BITS
 digest length in bits; must not exceed the max size
 and must be a multiple of 8 for blake2b;
 must be 224, 256, 384, or 512 for sha2 or sha3
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-tag
-\fB\-\-tag\fP
+.B \-\-tag
 .UE
 create a BSD\-style checksum
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-t
-\fB\-t, \-\-text\fP
+.B \-\-text
 .UE
+.TQ
+.B \-t
 read in text mode (default)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-z
-\fB\-z, \-\-zero\fP
+.B \-\-zero
 .UE
+.TQ
+.B \-z
 end each output line with NUL, not newline,
 and disable file name escaping
 .SS Options for verifying checksums
 The following options are useful only when verifying checksums.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-ignore\-missing
-\fB\-\-ignore\-missing\fP
+.B \-\-ignore\-missing
 .UE
 don't fail or report status for missing files
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-quiet
-\fB\-\-quiet\fP
+.B \-\-quiet
 .UE
 don't print OK for each successfully verified file
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-status
-\fB\-\-status\fP
+.B \-\-status
 .UE
 don't output anything, status code shows success
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-\-strict
-\fB\-\-strict\fP
+.B \-\-strict
 .UE
 exit non\-zero for improperly formatted checksum lines
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#cksum\-w
-\fB\-w, \-\-warn\fP
+.B \-\-warn
 .UE
+.TQ
+.B \-w
 warn about improperly formatted checksum lines
 .SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:cksum#cksum\-\-help
-\fB\-\-help\fP
+.B \-\-help
 .UE
 display this help and exit
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:cksum#cksum\-\-version
-\fB\-\-version\fP
+.B \-\-version
 .UE
 output version information and exit
 .SH PARAMETERS

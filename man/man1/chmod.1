@@ -90,50 +90,61 @@ section.
 .SH Options
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-c
-\fB\-c, \-\-changes\fP
+.B \-\-changes
 .UE
+.TQ
+.B \-c
 like verbose but report only when a change is made
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-f
-\fB\-f, \-\-silent, \-\-quiet\fP
+.B \-\-quiet
 .UE
+.TQ
+.B \-\-silent
+.TQ
+.B \-f
 suppress most error messages
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-v
-\fB\-v, \-\-verbose\fP
+.B \-\-verbose
 .UE
+.TQ
+.B \-v
 output a diagnostic for every file processed
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-\-dereference
-\fB\-\-dereference\fP
+.B \-\-dereference
 .UE
 affect the referent of each symbolic link,
 rather than the symbolic link itself
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-h
-\fB\-h, \-\-no\-dereference\fP
+.B \-\-no\-dereference
 .UE
+.B \-h
 affect each symbolic link, rather than the referent
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-\-no\-preserve\-root
-\fB\-\-no\-preserve\-root\fP
+.B \-\-no\-preserve\-root
 .UE
 do not treat '/' specially (the default)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-\-preserve\-root
-\fB\-\-preserve\-root\fP
+.B \-\-preserve\-root
 .UE
 fail to operate recursively on '/'
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-\-reference
-\fB\-\-reference=RFILE\fP
+.BI \-\-reference= RFILE
 .UE
 use RFILE's mode instead of specifying MODE values.
 RFILE is always dereferenced if a symbolic link.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-R
-\fB\-R, \-\-recursive\fP
+.B \-\-recursive
 .UE
+.TQ
+.B \-R
 change files and directories recursively
 .SS Hierarchy-traversal options
 The following options modify how a hierarchy is traversed when the \fB\-R\fR
@@ -141,28 +152,28 @@ option is also specified.  If more than one is specified, only the final
 one takes effect. \fB\-H\fR is the default.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-H
-\fB\-H\fP
+.B \-H
 .UE
 if a command line argument is a symlink to a directory, traverse it
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-L
-\fB\-L\fP
+.B \-L
 .UE
 traverse every symbolic link to a directory encountered
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#chmod\-P
-\fB\-P\fP
+.B \-P
 .UE
 do not traverse any symbolic links
 .SS Help
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:chmod#chmod\-\-help
-\fB\-\-help\fP
+.B \-\-help
 .UE
 display this help and exit
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:chmod#chmod\-\-version
-\fB\-\-version\fP
+.B \-\-version
 .UE
 output version information and exit
 .SH VERSIONS

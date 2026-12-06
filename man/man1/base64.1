@@ -13,31 +13,36 @@ The data are encoded as described for the base64 alphabet in RFC 4648.
 .SH PARAMETERS
 With no FILE, or when FILE is \-, read standard input.
 .SH Options
-Mandatory arguments to long options are mandatory for short options too.
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#base64\-d
-\fB\-d, \-\-decode\fP
+.B \-\-decode
 .UE
+.TQ
+.B \-d
 decode data
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#base64\-i
-\fB\-i, \-\-ignore\-garbage\fP
+.B \-\-ignore\-garbage
 .UE
+.TQ
+.B \-i
 when decoding, ignore non\-alphabet characters
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#base64\-w
-\fB\-w, \-\-wrap=\,COLS\fP
+.BI \-\-wrap= COLS
 .UE
+.TQ
+.BI \-w\~ COLS
 wrap encoded lines after COLS character (default 76).
 Use 0 to disable line wrapping
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:base64#base64\-\-help
-\fB\-\-help\fP
+.B \-\-help
 .UE
 display this help and exit
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:base64#base64\-\-version
-\fB\-\-version\fP
+.B \-\-version
 .UE
 output version information and exit
 .SH CAVEATS

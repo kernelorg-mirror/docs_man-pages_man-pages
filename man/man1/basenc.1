@@ -10,79 +10,84 @@ basenc \- Encode/decode data and print to standard output
 basenc encode or decode FILE, or standard input, to standard output.
 .P
 With no FILE, or when FILE is \-, read standard input.
-.P
-Mandatory arguments to long options are mandatory for short options too.
+.SH Options
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base64
-\fB\-\-base64\fP
+.B \-\-base64
 .UE
 same as 'base64' program (RFC4648 section 4)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base64url
-\fB\-\-base64url\fP
+.B \-\-base64url
 .UE
 file\- and url\-safe base64 (RFC4648 section 5)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base58
-\fB\-\-base58\fP
+.B \-\-base58
 .UE
 visually unambiguous base58 encoding
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base32
-\fB\-\-base32\fP
+.B \-\-base32
 .UE
 same as 'base32' program (RFC4648 section 6)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base32hex
-\fB\-\-base32hex\fP
+.B \-\-base32hex
 .UE
 extended hex alphabet base32 (RFC4648 section 7)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base16
-\fB\-\-base16\fP
+.B \-\-base16
 .UE
 hex encoding (RFC4648 section 8)
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base2msbf
-\fB\-\-base2msbf\fP
+.B \-\-base2msbf
 .UE
 bit string with most significant bit (msb) first
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-base2lsbf
-\fB\-\-base2lsbf\fP
+.B \-\-base2lsbf
 .UE
 bit string with least significant bit (lsb) first
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-d
-\fB\-d, \-\-decode\fP
+.B \-\-decode
 .UE
+.TQ
+.B \-d
 decode data
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-i
-\fB\-i, \-\-ignore\-garbage\fP
+.B \-\-ignore\-garbage
 .UE
+.TQ
+.B \-i
 when decoding, ignore non\-alphabet characters
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-w
-\fB\-w, \-\-wrap=\,COLS\fP
+.BI \-\-wrap= COLS
 .UE
+.TQ
+.B \-i\~ COLS
 wrap encoded lines after COLS character (default 76).
 Use 0 to disable line wrapping
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:manual/\:coreutils.html#basenc\-\-z85
-\fB\-\-z85\fP
+.B \-\-z85
 .UE
 ascii85\-like encoding (ZeroMQ spec:32/Z85);
 when encoding, input length must be a multiple of 4;
 when decoding, input length must be a multiple of 5
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:basenc#basenc\-\-help
-\fB\-\-help\fP
+.B \-\-help
 .UE
 display this help and exit
 .TP
 .UR https://\:www.gnu.org/\:software/\:coreutils/\:basenc#basenc\-\-version
-\fB\-\-version\fP
+.B \-\-version
 .UE
 output version information and exit
 .P
