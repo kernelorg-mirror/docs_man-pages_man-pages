@@ -52,9 +52,9 @@ trap 'rm -rf "$dir";' EXIT;
 
 # shellcheck disable=SC2312  # False positive: <https://github.com/koalaman/shellcheck/issues/3554>
 cat <<-'__EOF__' |
-	git bisect-rebase [<option> ...] [<upstream> [<branch>]]
+	git bisect-rebase [<option> ...] [--onto <newbase>] [<upstream> [<branch>]]
 
-	Rebase <branch> on top of the first conflicting commit from <upstream>.
+	Rebase <branch> on top of the first conflicting commit from <newbase>.
 	--
 	 Mode options
 	abort!		Abort the bisect-rebase operation and reset HEAD to the original <branch>.
@@ -66,6 +66,7 @@ cat <<-'__EOF__' |
 
 	 git-rebase(1) options
 	r,rebase-merges?	See git-rebase(1).
+	onto!=			^
 	apply!*			^
 	empty!*=		^
 	keep-empty*		^
@@ -118,6 +119,9 @@ while test $# -ge 1; do
 	--first-parent)
 		printf '%s\n' "$1" >>"$dir/git-bisect-options";
 		;;
+	--onto=*)
+		printf '%s\n' "$1" | sed 's/--onto=//' | xargs git rev-parse --verify >"$dir/onto";
+		;;
 	-*)
 		printf '%s\n' "$1" >>"$dir/git-rebase-options";
 		;;
@@ -130,7 +134,12 @@ done;
 
 git rev-parse --default '@{u}' --verify "${@:1:1}" >"$dir/since";
 test $# -eq 0 || shift;
-cp "$dir/since" "$dir/onto";
+if test -e "$dir/onto"; then
+	cat "$dir/onto" "$dir/since" | xargs git merge-base --is-ancestor || err '<newbase> must be an ancestor of <branch>.';
+	touch "$dir/backwards";
+else
+	cp "$dir/since" "$dir/onto";
+fi;
 
 if test $# -eq 0; then
 	git rev-parse --verify --abbrev-ref HEAD;

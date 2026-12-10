@@ -10,7 +10,7 @@ xargs git checkout --detach <"$dir/onto" 2>/dev/null;
 if test -e "$dir/bisect-bad"; then
 	mv "$dir/bisect-bad" "$dir/since";
 fi;
-if git-bisect-rebase--callback; then
+if git-bisect-rebase--iteration; then
 	xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
 	rm -rf "$dir";
 	exit 0;
@@ -18,10 +18,19 @@ fi;
 
 readarray -t git_bisect_options <"$dir/git-bisect-options";
 git bisect start "${git_bisect_options[@]}" >/dev/null;
-xargs git bisect bad <"$dir/onto" >/dev/null;
-cat "$dir/head-name" "$dir/onto" | xargs git merge-base | xargs git bisect good;
+if test -e "$dir/backwards"; then
+	xargs git bisect bad <"$dir/since" >/dev/null;
+	xargs git bisect good <"$dir/onto";
+else
+	xargs git bisect bad <"$dir/onto" >/dev/null;
+	cat "$dir/head-name" "$dir/onto" | xargs git merge-base | xargs git bisect good;
+fi;
 git bisect run git-bisect-rebase--callback;
-git rev-parse --verify bisect/bad >"$dir/bisect-bad";
+if test -e "$dir/backwards"; then
+	git rev-parse --verify bisect/bad^ >"$dir/bisect-bad";
+else
+	git rev-parse --verify bisect/bad >"$dir/bisect-bad";
+fi;
 git bisect reset >/dev/null 2>/dev/null;
 
 xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
@@ -32,4 +41,4 @@ if test -e "$dir/post-exec"; then
 	bash "$dir/post-exec";
 fi;
 
-exec git-bisect-rebase--continue;
+exec git-bisect-rebase--iteration;

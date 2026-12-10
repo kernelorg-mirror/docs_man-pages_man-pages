@@ -8,6 +8,7 @@ git\-bisect\-rebase \- Rebase a branch bisecting to find conflicting commits
 .SH SYNOPSIS
 .SY git\~bisect\-rebase
 .RI [ option\~ .\|.\|.\&]
+.RB [ --onto=\f[I]newbase\f[] ]
 .RI [ upstream
 .RI [ branch ]]
 .YS
@@ -19,10 +20,10 @@ git\-bisect\-rebase \- Rebase a branch bisecting to find conflicting commits
 rebases
 .I branch
 on top of
-.I \%upstream
+.I \%newbase
 progressively,
 stopping at each commit from
-.I \%upstream
+.I \%newbase
 which introduces a conflict.
 .P
 It uses
@@ -58,6 +59,15 @@ The following options are interpreted as if by
 .TP
 .B \-\-first\-parent
 .SS git-rebase(1) options
+.TP
+.BI \-\-onto =\f[I]newbase\f[]
+It is interpreted as if by
+.BR git-rebase (1),
+but with the extra requirement that
+.I newbase
+must be an an ancestor of
+.IR branch .
+.P
 The following options are interpreted as if by
 .BR \%git\-rebase (1).
 .TP

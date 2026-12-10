@@ -2,4 +2,18 @@
 # Copyright, the authors of the Linux man-pages project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-exec git-bisect-rebase--iteration;
+set -Eeufo pipefail;
+shopt -s lastpipe;
+
+git rev-parse --git-path bisect-rebase | read -r dir;
+if
+	git-bisect-rebase--iteration;
+	rc=$?;
+	test -e "$dir/backwards";
+then
+	test "$rc" -eq 0 && exit 1;
+	test "$rc" -eq 125 && exit 125;
+	exit 0;
+else
+	exit "$rc";
+fi;
