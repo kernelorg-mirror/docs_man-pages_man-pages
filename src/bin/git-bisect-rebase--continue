@@ -7,6 +7,9 @@ shopt -s lastpipe;
 
 git rev-parse --git-path bisect-rebase | read -r dir;
 xargs git checkout --detach <"$dir/onto" 2>/dev/null;
+if test -e "$dir/bisect-bad"; then
+	mv "$dir/bisect-bad" "$dir/since";
+fi;
 if git-bisect-rebase--callback; then
 	xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
 	rm -rf "$dir";
@@ -23,7 +26,7 @@ git bisect reset >/dev/null 2>/dev/null;
 
 xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
 readarray -t git_rebase_options <"$dir/git-rebase-options";
-cat "$dir/bisect-bad" "$dir/bisect-bad" | xargs git rebase "${git_rebase_options[@]}" --onto;
+cat "$dir/bisect-bad" "$dir/since" | xargs git rebase "${git_rebase_options[@]}" --onto;
 if test -e "$dir/post-exec"; then
 	cat <(printf '%s' 'Executing (post-rebase): ') "$dir/post-exec";
 	bash "$dir/post-exec";

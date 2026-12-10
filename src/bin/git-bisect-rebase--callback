@@ -19,7 +19,7 @@ xargs git checkout <"$dir/head-name" >/dev/null 2>/dev/null;
 git rev-parse --verify HEAD >"$dir/good-head";
 readarray -t git_rebase_options <"$dir/git-rebase-options";
 trap 'git rebase --abort >/dev/null;' ERR;
-cat "$dir/bisect-head" "$dir/bisect-head" | xargs git rebase --no-stat "${git_rebase_options[@]}" --onto;
+cat "$dir/bisect-head" "$dir/since" | xargs git rebase --no-stat "${git_rebase_options[@]}" --onto;
 trap - ERR;
 
 if test -e "$dir/post-exec"; then
@@ -36,4 +36,5 @@ fi;
 | sed '/^HEAD$/d' \
 | sed '1!d' \
 >"$dir/head-name";
+cp "$dir/bisect-head" "$dir/since";
 exit 0;

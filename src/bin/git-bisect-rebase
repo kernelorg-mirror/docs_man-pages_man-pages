@@ -128,8 +128,9 @@ while test $# -ge 1; do
 	shift;
 done;
 
-git rev-parse --default '@{u}' --verify "${@:1:1}" >"$dir/onto";
+git rev-parse --default '@{u}' --verify "${@:1:1}" >"$dir/since";
 test $# -eq 0 || shift;
+cp "$dir/since" "$dir/onto";
 
 if test $# -eq 0; then
 	git rev-parse --verify --abbrev-ref HEAD;
